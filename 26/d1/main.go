@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"math"
 	"os"
 	"strconv"
 )
@@ -26,25 +27,6 @@ func readLines(path string) ([]string, error) {
 	return lines, nil
 }
 
-func buildHighest(i int, s []int, m map[int]int) {
-	iv := m[i]
-	if i == s[0] || i == s[1] || i == s[2] {
-		return
-	}
-	if i != s[0] && iv > m[s[0]] {
-		s[0] = i
-		return
-	}
-	if i != s[1] && iv > m[s[1]] {
-		s[1] = i
-		return
-	}
-	if i != s[2] && iv > m[s[2]] {
-		s[2] = i
-		return
-	}
-}
-
 func main() {
 	// lines, err := readLines("test.txt")
 	lines, err := readLines("input.txt")
@@ -54,16 +36,33 @@ func main() {
 		os.Exit(1)
 	}
 
-	sol := []int{0, 0, 0}
+	s := []int{0, 0, 0}
 	m := map[int]int{}
+	m[0] = math.MaxInt
 
-	for i, line := range lines {
+	for _, line := range lines {
 		ll, _ := strconv.Atoi(line)
 		m[ll] = m[ll] + 1
-		fmt.Println(i, line, sol)
-		buildHighest(ll, sol, m)
-		fmt.Println(m)
 	}
 
-	fmt.Println("sol: ", sol[0]*sol[1]*sol[2])
+	for k, v := range m {
+		if v < m[s[0]] {
+			if v < m[s[1]] {
+				if v < m[s[2]] {
+					s[0] = s[1]
+					s[1] = s[2]
+					s[2] = k
+				} else {
+					s[0] = s[1]
+					s[1] = k
+				}
+			} else {
+				s[0] = k
+			}
+		}
+
+		fmt.Println(s)
+	}
+
+	fmt.Println("sol: ", s[0]*s[1]*s[2])
 }
