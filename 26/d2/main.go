@@ -27,21 +27,28 @@ func mod6(x, y int) int {
 
 func main() {
 	s := rf("input.txt")
-	// s := "roygbv" // 11
-	// s := "vbgyor" // 30
-	// s := "vvvvvv" // 35
+	// s := "rybryb" // 32
+	// s := "vrvbvg"     // 33
+	// s := "groovyyoyo" // 55
+	// s := "roygbvroygbvroygbv" // 103
 
-	// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v)
+	// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v) - rvbgyo
 	c := map[rune]int{'r': 1, 'o': 2, 'y': 3, 'g': 4, 'b': 5, 'v': 6}
 	t := 0
 	p := 'r'
 
+	l := map[rune]int{}
+
 	for _, r := range s {
-		i := mod6(c[p], c[r])
-		t += i
-		fmt.Println(string(p), string(r), i, t)
-		p = r
+		l[r] += 1
 	}
 
-	fmt.Println("totalt:", t)
+	for _, r := range "rvbgyo" {
+		if l[r] != 0 {
+			t += mod6(c[p], c[r]) + (l[r]-1)*6
+			p = r
+		}
+	}
+
+	fmt.Println("total:", t)
 }
